@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6e0, #fff);
+    overflow: hidden;
+}
+
+/* KUCING + CLICK */
+.start {
+    text-align: center;
+    margin-top: 120px;
+    cursor: pointer;
+}
+
+.cat {
+    width: 140px;
+    animation: float 2s infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+.click {
+    font-size: 20px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* AMPLOP */
+.envelope {
+    display: none;
+    position: relative;
+    width: 220px;
+    height: 150px;
+    background: #ff8fab;
+    margin: 120px auto;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.envelope:before {
+    content: '';
+    position: absolute;
+    top: -75px;
+    left: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-bottom: 75px solid #ff8fab;
+}
+
+.opened:before {
+    transform: rotateX(180deg);
+    transform-origin: top;
+    transition: 0.5s;
+}
+
+/* SURAT */
+.letter {
+    display: none;
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fade 1s;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1;}
+}
+
+/* FOTO POLAROID */
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.polaroid {
+    background: white;
+    padding: 10px;
+    margin: 10px;
+    width: 140px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transform: rotate(-5deg);
+}
+
+.polaroid img {
+    width: 100%;
+}
+
+.polaroid:nth-child(2) {
+    transform: rotate(5deg);
+}
+
+/* HATI JATUH */
+.heart {
+    position: absolute;
+    color: red;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3"></audio>
+
+<div class="start" onclick="start()">
+    <img class="cat" src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+    <div class="click">CLICK 💌</div>
+</div>
+
+<div class="envelope" id="env" onclick="openLetter()"></div>
+
+<div class="letter" id="letter">
+
+<p>
+haiii halooo selamat ulang tahunn sayangkuu cintakuu duniakuu bocill kematiann princess kecillkuu 💖<br><br>
+
+cieee 17 th nii yee ?!?! wish u all the best yaaaw, semogaaa cita cita yang kamu inginkan bisaa ter wujudd yaaa, panjang umurr sehat selaluuuuu dan berbakti kepada orang tuaa, aamiin 💕<br><br>
+
+semangattt teruss ya, jangan pernah putus asaa untuk mengejar impian kamu, aku selaluu dukung dan support kamuu 💫<br><br>
+
+terimakasiiii udaa mauu sabarrr samaa akuu 💗<br><br>
+
+pokonyaa aku slalu do'ain yang terbaik buat kamu sayangg happy birthday yaa 💕<br><br>
+
+<b>love u moree princess kecill 💞</b>
+</p>
+
+<div class="gallery">
+    <div class="polaroid">
+        <img src="IMG-20260322-WA0046.jpg">
+    </div>
+    <div class="polaroid">
+        <img src="IMG-20260322-WA0068.jpg">
+    </div>
+</div>
+
+</div>
+
+<script>
+function start() {
+    document.querySelector('.start').style.display = 'none';
+    document.getElementById('env').style.display = 'block';
+
+    document.getElementById('music').play();
+
+    createHearts();
+}
+
+function openLetter() {
+    document.getElementById('env').style.display = 'none';
+    document.getElementById('letter').style.display = 'block';
+}
+
+/* HATI */
+function createHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random()*3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
